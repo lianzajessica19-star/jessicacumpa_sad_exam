@@ -1,32 +1,227 @@
+:root {
+  --bg: #f7f4ed;
+  --surface: #ffffff;
+  --text: #1b1a17;
+  --muted: #5b574e;
+  --accent: #284b3c;
+  --accent-hover: #1c362b;
+  --border: #e3ded2;
+}
+
+body.cozy-amber {
+  --bg: #f6efe4;
+  --surface: #fffdf9;
+  --text: #221b14;
+  --muted: #665848;
+  --accent: #8b4a24;
+  --accent-hover: #6c3718;
+  --border: #e6d8c5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 2rem;
-  font-family: Arial, sans-serif;
-  background-color: #f6f3ec;
-  color: #1c1b18;
-  transition: background-color 0.2s ease;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-body.alt-bg {
-  background-color: #e6efe9;
+.container {
+  width: min(960px, 92%);
+  margin: 0 auto;
 }
 
-header {
+.site-header {
+  position: sticky;
+  top: 0;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+.header-inner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
 }
 
-button {
-  padding: 0.55rem 1rem;
-  border: 1px solid #2c4c3b;
-  background-color: #2c4c3b;
-  color: #ffffff;
-  border-radius: 6px;
+.brand {
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--text);
+}
+
+.outline-btn,
+.primary-btn {
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
-button:hover {
-  opacity: 0.9;
+.outline-btn {
+  background-color: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.45rem 0.85rem;
+}
+
+.primary-btn {
+  display: inline-block;
+  background-color: var(--accent);
+  border: none;
+  color: #ffffff;
+  padding: 0.7rem 1.2rem;
+  text-decoration: none;
+}
+
+.primary-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.hero {
+  padding: 4rem 0 2.5rem;
+}
+
+.price-tag {
+  display: inline-block;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2rem, 4.5vw, 2.85rem);
+  line-height: 1.15;
+  max-width: 19ch;
+}
+
+.hero-text {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  max-width: 50ch;
+}
+
+.section {
+  padding: 1.5rem 0 3rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.15rem;
+}
+
+.card,
+.reserve-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.card h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.reserve-card {
+  max-width: 540px;
+}
+
+.reserve-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.4rem;
+}
+
+.reserve-sub {
+  margin: 0 0 1.15rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.reserve-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.reserve-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.reserve-form input,
+.reserve-form select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.form-message {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    display: none;
+  }
 }

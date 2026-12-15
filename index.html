@@ -3,20 +3,85 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kanto Mug</title>
+    <title>Solis Brew Lamp — Warm Desk &amp; Reading Light</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Kanto Mug</h1>
-      <button id="themeBtn" type="button">Change Background</button>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand">Solis Brew Lamp</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#benefits">Benefits</a>
+          <a href="#reserve">Reserve</a>
+        </nav>
+        <button id="modeBtn" class="outline-btn" type="button">Warm Mode</button>
+      </div>
     </header>
 
     <main>
-      <p>Simple ceramic mug for everyday coffee and tea. Price: ₱380.</p>
-      <button id="reserveBtn" type="button">Reserve Mug</button>
-      <p id="statusText"></p>
+      <section class="hero">
+        <div class="container">
+          <span class="price-tag">₱890 • USB-C Rechargeable</span>
+          <h1>Soft, glare-free light for study and evening work.</h1>
+          <p class="hero-text">
+            Designed for desks, bedside tables, and quiet corners with three brightness levels and a
+            compact metal base.
+          </p>
+          <a href="#reserve" class="primary-btn">Reserve Now</a>
+        </div>
+      </section>
+
+      <section id="benefits" class="section">
+        <div class="container grid-3">
+          <article class="card">
+            <h2>Eye-Friendly Glow</h2>
+            <p>Diffused warm LED light reduces screen glare during long reading sessions.</p>
+          </article>
+          <article class="card">
+            <h2>All-Night Battery</h2>
+            <p>Up to 18 hours of cordless use on low brightness with fast USB-C charging.</p>
+          </article>
+          <article class="card">
+            <h2>Compact Footprint</h2>
+            <p>Fits neatly beside notebooks, laptops, or a morning cup of coffee.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="reserve" class="section">
+        <div class="container reserve-card">
+          <h2>Reserve a Lamp</h2>
+          <p class="reserve-sub">Enter your details to save a unit from the current batch.</p>
+          <form id="reserveForm" class="reserve-form" novalidate>
+            <label>
+              Full Name
+              <input id="fullName" type="text" placeholder="Juan Dela Cruz" required />
+            </label>
+            <label>
+              Email Address
+              <input id="emailAddress" type="email" placeholder="juan@example.com" required />
+            </label>
+            <label>
+              Brightness Level
+              <select id="brightnessSelect">
+                <option value="Low (Reading)">Low (Reading)</option>
+                <option value="Medium (Everyday)">Medium (Everyday)</option>
+                <option value="High (Task)">High (Task)</option>
+              </select>
+            </label>
+            <button type="submit" class="primary-btn">Confirm Reservation</button>
+            <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Jessica Cumpa</span>
+        <span>Public Product Landing Page</span>
+      </div>
+    </footer>
 
     <script src="script.js"></script>
   </body>
