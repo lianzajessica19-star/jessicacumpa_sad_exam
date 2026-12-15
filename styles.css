@@ -1,0 +1,32 @@
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+  background-color: #f6f3ec;
+  color: #1c1b18;
+  transition: background-color 0.2s ease;
+}
+
+body.alt-bg {
+  background-color: #e6efe9;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+button {
+  padding: 0.55rem 1rem;
+  border: 1px solid #2c4c3b;
+  background-color: #2c4c3b;
+  color: #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}

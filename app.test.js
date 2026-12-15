@@ -5,7 +5,7 @@ const {
   formatPeso,
   filterClothesByCategory,
   calculateBagTotal
-} = require("./app.js");
+} = require("./script.js");
 
 test("filters clothing items by category", () => {
   const tops = filterClothesByCategory(CLOTHES, "Tops");
