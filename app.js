@@ -5,7 +5,7 @@ const CLOTHES = [
     category: "Tops",
     price: 550,
     color: "#3b5249",
-    note: "230gsm combed cotton in slate sage."
+    note: "230gsm combed cotton in slate sage.",
   },
   {
     id: 2,
@@ -13,7 +13,7 @@ const CLOTHES = [
     category: "Outerwear",
     price: 1150,
     color: "#7c6852",
-    note: "Breezy button-down layer for warm days."
+    note: "Breezy button-down layer for warm days.",
   },
   {
     id: 3,
@@ -21,7 +21,7 @@ const CLOTHES = [
     category: "Bottoms",
     price: 750,
     color: "#4a5568",
-    note: "Mid-thigh cut with deep side pockets."
+    note: "Mid-thigh cut with deep side pockets.",
   },
   {
     id: 4,
@@ -29,7 +29,7 @@ const CLOTHES = [
     category: "Tops",
     price: 450,
     color: "#8c5843",
-    note: "Soft stretch rib for easy layering."
+    note: "Soft stretch rib for easy layering.",
   },
   {
     id: 5,
@@ -37,7 +37,7 @@ const CLOTHES = [
     category: "Bottoms",
     price: 1290,
     color: "#2d3748",
-    note: "Clean drape with an elastic back waist."
+    note: "Clean drape with an elastic back waist.",
   },
   {
     id: 6,
@@ -45,8 +45,8 @@ const CLOTHES = [
     category: "Outerwear",
     price: 1450,
     color: "#5f6f52",
-    note: "Lightweight utility jacket with patch pockets."
-  }
+    note: "Lightweight utility jacket with patch pockets.",
+  },
 ];
 
 let activeCategory = "All";
@@ -97,7 +97,7 @@ function renderClothes() {
           </button>
         </div>
       </article>
-    `
+    `,
     )
     .join("");
 }
@@ -119,14 +119,16 @@ function renderBag() {
         <span>${entry.name} (${entry.size}) — ${formatPeso(entry.price)}</span>
         <button class="icon-btn" type="button" data-remove="${idx}" aria-label="Remove item">✕</button>
       </li>
-    `
+    `,
     )
     .join("");
 }
 
 document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    document
+      .querySelectorAll(".filter-btn")
+      .forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeCategory = btn.dataset.category;
     renderClothes();
