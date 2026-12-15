@@ -9,7 +9,7 @@ on:
       - develop
 
 jobs:
-  build-and-check:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,5 +27,7 @@ jobs:
       - name: Check formatting and syntax
         run: npm run lint
 
-      - name: Run build check
-        run: npm run build
+      - name: Run tests and production build check
+        run: |
+          npm test
+          npm run build
