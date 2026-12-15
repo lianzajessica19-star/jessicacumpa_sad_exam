@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanto Threads — Everyday Clothing Boutique</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand">Kanto Threads</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#catalog">Clothes</a>
+          <a href="#about">About</a>
+          <a href="#visit">Visit</a>
+        </nav>
+        <button id="bagToggle" class="bag-btn" type="button">
+          Bag (<span id="bagCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Small-Business Apparel • Everyday Fits</p>
+          <h1>Clean, comfortable clothes made for daily wear.</h1>
+          <p class="hero-copy">
+            Breathable tees, relaxed overshirts, and easy bottoms designed for local errands,
+            workdays, and weekend hangouts.
+          </p>
+          <a href="#catalog" class="primary-btn">Browse Clothes</a>
+        </div>
+      </section>
+
+      <section id="catalog" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Current Pieces</h2>
+            <div class="filters" role="group" aria-label="Filter clothing by category">
+              <button class="filter-btn active" type="button" data-category="All">All</button>
+              <button class="filter-btn" type="button" data-category="Tops">Tops</button>
+              <button class="filter-btn" type="button" data-category="Outerwear">Outerwear</button>
+              <button class="filter-btn" type="button" data-category="Bottoms">Bottoms</button>
+            </div>
+          </div>
+          <div id="productGrid" class="product-grid"></div>
+        </div>
+      </section>
+
+      <section id="about" class="section muted-section">
+        <div class="container two-col">
+          <div>
+            <h2>Simple Wardrobe Staples</h2>
+            <p>
+              Kanto Threads focuses on soft cotton fabrics, timeless cuts, and practical pockets
+              without complicated sizing or seasonal clutter.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>Store Details</h3>
+            <p><strong>Location:</strong> Rizal Street, Barugo, Leyte</p>
+            <p><strong>Hours:</strong> Mon–Sat, 9:00 AM – 6:00 PM</p>
+            <p><strong>Contact:</strong> hello@kantothreads.example</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="visit" class="section">
+        <div class="container narrow">
+          <h2>Reserve or Ask About Sizing</h2>
+          <p class="section-sub">
+            Send a quick note with your preferred item or size and we will confirm availability.
+          </p>
+          <form id="inquiryForm" class="inquiry-form" novalidate>
+            <label>
+              Your Name
+              <input id="customerName" type="text" placeholder="Juan Dela Cruz" required />
+            </label>
+            <label>
+              Email Address
+              <input id="customerEmail" type="email" placeholder="juan@example.com" required />
+            </label>
+            <label>
+              Message / Selected Pieces
+              <textarea id="customerMessage" rows="3" placeholder="Interested in Medium..." required></textarea>
+            </label>
+            <button type="submit" class="primary-btn">Send Inquiry</button>
+            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <aside id="bagDrawer" class="bag-drawer" aria-label="Shopping Bag" hidden>
+      <div class="bag-header">
+        <h3>Selected Clothes</h3>
+        <button id="closeBag" type="button" class="icon-btn" aria-label="Close bag">✕</button>
+      </div>
+      <ul id="bagItems" class="bag-items"></ul>
+      <div class="bag-footer">
+        <div class="bag-total">
+          <span>Estimated Total</span>
+          <strong id="bagTotal">₱0</strong>
+        </div>
+        <button id="moveToForm" type="button" class="primary-btn full-width">
+          Put Items in Inquiry Form
+        </button>
+      </div>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Kanto Threads</span>
+        <span>Public Small-Business Demo</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
