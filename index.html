@@ -3,20 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kanto Threads — Everyday Clothing Boutique</title>
+    <title>Solis Brew Lamp — Warm Desk &amp; Reading Light</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#" class="brand">Kanto Threads</a>
+        <a href="#" class="brand">Solis Brew Lamp</a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#catalog">Clothes</a>
-          <a href="#about">About</a>
-          <a href="#visit">Visit</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#reserve">Reserve</a>
         </nav>
-        <button id="bagToggle" class="bag-btn" type="button">
-          Bag (<span id="bagCount">0</span>)
+        <button id="modeBtn" class="outline-btn" type="button">
+          Warm Mode
         </button>
       </div>
     </header>
@@ -24,99 +23,95 @@
     <main>
       <section class="hero">
         <div class="container">
-          <p class="eyebrow">Small-Business Apparel • Everyday Fits</p>
-          <h1>Clean, comfortable clothes made for daily wear.</h1>
-          <p class="hero-copy">
-            Breathable tees, relaxed overshirts, and easy bottoms designed for local errands,
-            workdays, and weekend hangouts.
+          <span class="price-tag">₱890 • USB-C Rechargeable</span>
+          <h1>Soft, glare-free light for study and evening work.</h1>
+          <p class="hero-text">
+            Designed for desks, bedside tables, and quiet corners with three
+            brightness levels and a compact metal base.
           </p>
-          <a href="#catalog" class="primary-btn">Browse Clothes</a>
+          <a href="#reserve" class="primary-btn">Reserve Now</a>
         </div>
       </section>
 
-      <section id="catalog" class="section">
-        <div class="container">
-          <div class="section-head">
-            <h2>Current Pieces</h2>
-            <div class="filters" role="group" aria-label="Filter clothing by category">
-              <button class="filter-btn active" type="button" data-category="All">All</button>
-              <button class="filter-btn" type="button" data-category="Tops">Tops</button>
-              <button class="filter-btn" type="button" data-category="Outerwear">Outerwear</button>
-              <button class="filter-btn" type="button" data-category="Bottoms">Bottoms</button>
-            </div>
-          </div>
-          <div id="productGrid" class="product-grid"></div>
-        </div>
-      </section>
-
-      <section id="about" class="section muted-section">
-        <div class="container two-col">
-          <div>
-            <h2>Simple Wardrobe Staples</h2>
+      <section id="benefits" class="section">
+        <div class="container grid-3">
+          <article class="card">
+            <h2>Eye-Friendly Glow</h2>
             <p>
-              Kanto Threads focuses on soft cotton fabrics, timeless cuts, and practical pockets
-              without complicated sizing or seasonal clutter.
+              Diffused warm LED light reduces screen glare during long reading
+              sessions.
             </p>
-          </div>
-          <div class="info-card">
-            <h3>Store Details</h3>
-            <p><strong>Location:</strong> Rizal Street, Barugo, Leyte</p>
-            <p><strong>Hours:</strong> Mon–Sat, 9:00 AM – 6:00 PM</p>
-            <p><strong>Contact:</strong> hello@kantothreads.example</p>
-          </div>
+          </article>
+          <article class="card">
+            <h2>All-Night Battery</h2>
+            <p>
+              Up to 18 hours of cordless use on low brightness with fast USB-C
+              charging.
+            </p>
+          </article>
+          <article class="card">
+            <h2>Compact Footprint</h2>
+            <p>
+              Fits neatly beside notebooks, laptops, or a morning cup of coffee.
+            </p>
+          </article>
         </div>
       </section>
 
-      <section id="visit" class="section">
-        <div class="container narrow">
-          <h2>Reserve or Ask About Sizing</h2>
-          <p class="section-sub">
-            Send a quick note with your preferred item or size and we will confirm availability.
+      <section id="reserve" class="section">
+        <div class="container reserve-card">
+          <h2>Reserve a Lamp</h2>
+          <p class="reserve-sub">
+            Enter your details to save a unit from the current batch.
           </p>
-          <form id="inquiryForm" class="inquiry-form" novalidate>
+          <form id="reserveForm" class="reserve-form" novalidate>
             <label>
-              Your Name
-              <input id="customerName" type="text" placeholder="Juan Dela Cruz" required />
+              Full Name
+              <input
+                id="fullName"
+                type="text"
+                placeholder="Juan Dela Cruz"
+                required
+              />
             </label>
             <label>
               Email Address
-              <input id="customerEmail" type="email" placeholder="juan@example.com" required />
+              <input
+                id="emailAddress"
+                type="email"
+                placeholder="juan@example.com"
+                required
+              />
             </label>
             <label>
-              Message / Selected Pieces
-              <textarea id="customerMessage" rows="3" placeholder="Interested in Medium..." required></textarea>
+              Brightness Level
+              <select id="brightnessSelect">
+                <option value="Low (Reading)">Low (Reading)</option>
+                <option value="Medium (Everyday)">Medium (Everyday)</option>
+                <option value="High (Task)">High (Task)</option>
+              </select>
             </label>
-            <button type="submit" class="primary-btn">Send Inquiry</button>
-            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="primary-btn">
+              Confirm Reservation
+            </button>
+            <p
+              id="formMessage"
+              class="form-message"
+              role="status"
+              aria-live="polite"
+            ></p>
           </form>
         </div>
       </section>
     </main>
 
-    <aside id="bagDrawer" class="bag-drawer" aria-label="Shopping Bag" hidden>
-      <div class="bag-header">
-        <h3>Selected Clothes</h3>
-        <button id="closeBag" type="button" class="icon-btn" aria-label="Close bag">✕</button>
-      </div>
-      <ul id="bagItems" class="bag-items"></ul>
-      <div class="bag-footer">
-        <div class="bag-total">
-          <span>Estimated Total</span>
-          <strong id="bagTotal">₱0</strong>
-        </div>
-        <button id="moveToForm" type="button" class="primary-btn full-width">
-          Put Items in Inquiry Form
-        </button>
-      </div>
-    </aside>
-
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>© 2026 Kanto Threads</span>
-        <span>Public Small-Business Demo</span>
+        <span>© 2026 Jessica Cumpa</span>
+        <span>Public Product Landing Page</span>
       </div>
     </footer>
 
-    <script src="app.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>
